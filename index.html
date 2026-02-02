@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Just One Question ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffe6eb, #ffd6e8);
+  font-family: "Georgia", serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Question */
+h1 {
+  color: #c9184a;
+  font-size: 46px;
+  margin-bottom: 25px;
+}
+
+/* BOX for YES / NO */
+.box {
+  background: rgba(255,255,255,0.85);
+  padding: 35px 40px;
+  border-radius: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+
+/* VERY BIG MESSAGE TEXT */
+#message {
+  font-size: 56px;
+  color: #c9184a;
+  max-width: 92%;
+  line-height: 1.6;
+  display: none;
+  z-index: 2;
+  font-weight: 700;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  font-size: 28px;
+  padding: 16px 46px;
+  margin: 15px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.yes {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+}
+
+.no {
+  background: linear-gradient(135deg, #adb5bd, #ced4da);
+  color: #333;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  animation: float 5s linear infinite;
+  opacity: 0.95;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(110vh) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.3);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my Valentine? 💌</h1>
+
+<div id="message"></div>
+
+<div class="box" id="box">
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="yesClick()">YES ❤️</button>
+    <button class="no" onclick="noClick()">NO 💔</button>
+  </div>
+</div>
+
+<script>
+let started = false;
+
+/* FAST + BIG HEARTS */
+function startHearts() {
+  if (started) return;
+  started = true;
+
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (45 + Math.random() * 55) + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+  }, 80);
+}
+
+function yesClick() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("box").style.display = "none";
+
+  const msg = document.getElementById("message");
+  msg.innerHTML =
+    "❤️ I love you — not just for today,<br>but for all the days my heart will ever know.<br><br>Love you, my Valentine ❤️<br><br><span style='font-size:36px;'>— Arushi ❤️</span>";
+  msg.style.display = "block";
+
+  startHearts();
+}
+
+function noClick() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("box").style.display = "none";
+
+  const msg = document.getElementById("message");
+  msg.innerHTML =
+    "❤️ Maybe not today…<br>but some feelings stay beautiful just for being felt.<br><br>Thank you for being here ❤️";
+  msg.style.display = "block";
+
+  startHearts();   // ❤️ hearts even on NO
+}
+
+/* 🔁 Secret reset for testing */
+document.body.ondblclick = () => location.reload();
+</script>
+
+</body>
+</html>
